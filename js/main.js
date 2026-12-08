@@ -81,6 +81,22 @@ function initReviews() {
     );
 }
 
+function initPartners() {
+    document.querySelectorAll(".partners__row").forEach(function (row) {
+        const items = Array.from(row.children);
+        let copy;
+
+        for (copy = 0; copy < 2; copy += 1) {
+            items.forEach(function (item) {
+                const clone = item.cloneNode(true);
+                clone.setAttribute("aria-hidden", "true");
+                row.appendChild(clone);
+            });
+        }
+        row.classList.add("partners__row--loop");
+    });
+}
+
 function initForm() {
     const form = document.getElementById("contact-form");
     const submit = document.getElementById("form-submit");
@@ -186,5 +202,6 @@ window.addEventListener("DOMContentLoaded", function () {
     initMobileMenu();
     initFaq();
     initReviews();
+    initPartners();
     initForm();
 });
