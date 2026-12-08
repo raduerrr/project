@@ -769,7 +769,15 @@ p {
     display: flex;
     gap: 10px;
     width: max-content;
-    animation: partners-scroll 30s linear infinite;
+    padding-right: 10px;
+}
+
+.partners__row--loop {
+    animation: partners-scroll 40s linear infinite;
+}
+
+.partners__rows:hover .partners__row--loop {
+    animation-play-state: paused;
 }
 
 .partners__row--shift {
@@ -793,7 +801,13 @@ p {
     }
 
     to {
-        transform: translateX(-30%);
+        transform: translateX(calc(-100% / 3));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .partners__row--loop {
+        animation: none;
     }
 }
 
